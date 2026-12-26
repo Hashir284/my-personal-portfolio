@@ -2,6 +2,7 @@ import { MotionConfig } from 'framer-motion'
 import useTheme from './hooks/useTheme'
 import { ContentProvider, useContent } from './context/ContentContext'
 import ScrollProgress from './components/layout/ScrollProgress'
+import Preloader from './components/layout/Preloader'
 import Navbar from './components/layout/Navbar'
 import Footer from './components/layout/Footer'
 import Hero from './components/sections/Hero'
@@ -21,6 +22,7 @@ function Site() {
 
   return (
     <>
+      <Preloader />
       <ScrollProgress />  
       <a
         href="#main"
