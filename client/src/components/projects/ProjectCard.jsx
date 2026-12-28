@@ -7,8 +7,8 @@ export default function ProjectCard({ project, index }) {
   const flipped = index % 2 === 1
 
   return (
-    <Reveal as="article" className="card group grid gap-8 p-5 transition-colors duration-300 hover:border-accent/40 sm:p-8 lg:grid-cols-2 lg:items-center">
-      <div className={`relative ${flipped ? 'lg:order-2' : ''}`}>
+    <Reveal as="article" className="card group grid min-w-0 gap-6 overflow-hidden p-4 transition-colors duration-300 hover:border-accent/40 sm:gap-8 sm:p-8 lg:grid-cols-2 lg:items-center">
+      <div className={`relative min-w-0 ${flipped ? 'lg:order-2' : ''} ${project.links?.length > 1 ? 'sm:mb-6 lg:mb-0' : ''}`}>
         <div className="transition-transform duration-500 group-hover:-translate-y-1">
           <ProjectPreview project={project} />
         </div>
@@ -19,17 +19,17 @@ export default function ProjectCard({ project, index }) {
         )}
       </div>
 
-      <div>
+      <div className="min-w-0">
         <p className="text-sm font-medium text-accent">{project.kicker}</p>
-        <h3 className="mt-1.5 font-display text-2xl font-bold sm:text-3xl">{project.title}</h3>
-        <p className="mt-4 leading-relaxed text-muted">{project.description}</p>
+        <h3 className="mt-1.5 break-words font-display text-2xl font-bold sm:text-3xl">{project.title}</h3>
+        <p className="mt-4 break-words text-sm leading-relaxed text-muted sm:text-base">{project.description}</p>
 
         {project.features?.length > 0 && (
           <ul className="mt-5 grid gap-x-4 gap-y-2 text-sm sm:grid-cols-2">
             {project.features.map((feature) => (
-              <li key={feature} className="flex items-start gap-2">
+              <li key={feature} className="flex min-w-0 items-start gap-2 break-words">
                 <FiCheck aria-hidden className="mt-0.5 shrink-0 text-accent" />
-                {feature}
+                <span className="min-w-0">{feature}</span>
               </li>
             ))}
           </ul>
@@ -45,7 +45,7 @@ export default function ProjectCard({ project, index }) {
           </ul>
         )}
 
-        <div className="mt-7 flex flex-wrap gap-3">
+        <div className="mt-7 flex flex-wrap gap-2.5 sm:gap-3">
           {project.links?.map((link) => (
             <Button
               key={link.href}

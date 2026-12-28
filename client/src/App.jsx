@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { MotionConfig } from 'framer-motion'
 import useTheme from './hooks/useTheme'
 import { ContentProvider, useContent } from './context/ContentContext'
@@ -16,44 +17,49 @@ import GitHubSection from './components/sections/GitHubSection'
 import Contact from './components/sections/Contact'
 
 function Site() {
+  const [loaded, setLoaded] = useState(false)
   const [theme, onToggleTheme] = useTheme()
   const { settings } = useContent()
   const isVisible = (key) => settings.visibility[key] !== false
 
   return (
     <>
-      <Preloader />
-      <ScrollProgress />  
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-white"
-      >
-        Skip to content
-      </a>
+      <Preloader onComplete={() => setLoaded(true)} />
+      {loaded && (
+        <>
+          <ScrollProgress />
+          <a
+            href="#main"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-white"
+          >
+            Skip to content
+          </a>
 
-      {settings.announcement && (
-        <div className="pt-16">
-          <p role="status" className="bg-accent px-4 py-2 text-center text-sm text-white">
-            {settings.announcement}
-          </p>
-        </div>
+          {settings.announcement && (
+            <div className="pt-16">
+              <p role="status" className="bg-accent px-4 py-2 text-center text-sm text-white">
+                {settings.announcement}
+              </p>
+            </div>
+          )}
+
+          <Navbar theme={theme} onToggleTheme={onToggleTheme} />
+
+          <main id="main">
+            <Hero />
+            {isVisible('about') && <About />}
+            {isVisible('skills') && <Skills />}
+            {isVisible('services') && <Services />}
+            {isVisible('projects') && <Projects />}
+            {isVisible('certificates') && <Certificates />}
+            {isVisible('education') && <Education />}
+            {isVisible('github') && <GitHubSection />}
+            <Contact />
+          </main>
+
+          <Footer />
+        </>
       )}
-
-      <Navbar theme={theme} onToggleTheme={onToggleTheme} />
-
-      <main id="main">
-        <Hero />
-        {isVisible('about') && <About />}
-        {isVisible('skills') && <Skills />}
-        {isVisible('services') && <Services />}
-        {isVisible('projects') && <Projects />}
-        {isVisible('certificates') && <Certificates />}
-        {isVisible('education') && <Education />}
-        {isVisible('github') && <GitHubSection />}
-        <Contact />
-      </main>
-
-      <Footer />
     </>
   )
 }
